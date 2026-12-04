@@ -23,9 +23,17 @@ In the screenshot above, snapshot B updates the version and release summary in `
 - **Deep Hunt** creates a local packet with `REVIEW.txt` and `review.json`. It records decisions, shows whether cited code was introduced, already present, or removed, and can retain both citation locations when evidence moves with a file.
 - **Check GitHub** looks up the tip of a public repository branch and opens a ZIP pinned to that commit. The saved revision can be associated with a snapshot.
 
+### Check what changed in endpoint access
+
+**Endpoint authorization changes** compares access declarations for supported literal ASP.NET Core controller routes. In this example, the release candidate switches the policy declared on a draft release-notes endpoint from `Makers` to `ReleaseEditors`. The app cites both snapshots and lets me open the exact line before deciding what to verify in the deployed build.
+
+![Endpoint authorization comparison showing baseline and candidate citations and highlighting the candidate's ReleaseEditors policy](screenshots/endpoint-authorization.png)
+
 ### Carry findings forward
 
 Choose **Follow up next release** on a finding to add it to the project’s local follow-up list. In a later run for the same project, **Project follow-ups** shows the original citation and what the app found in the current snapshot. After reviewing both, use **Record outcome** to close the item or **Reopen** to bring it back for another release.
+
+When a finding has a regression test, **Link regression test** records the assertion line and what it checks. A later comparison shows whether the linked assertion is still present in the candidate source. Test execution status comes from the test runner.
 
 ## Check dependencies
 
