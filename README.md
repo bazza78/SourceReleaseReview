@@ -4,7 +4,15 @@
 
 I can start with one source folder or compare a release candidate against a baseline. A review keeps archived source, findings, and follow-up work together. When a browser visit raises a question, I can link it to the source snapshot I reviewed and go back to the relevant lines. The screenshots use synthetic release files and a disposable local website.
 
-[Compare code](#compare-the-code-before-release) · [Review findings](#review-findings-at-the-source) · [Check dependencies](#check-dependency-changes) · [Trace deployment evidence](#trace-deployment-evidence-back-to-code)
+[Release overview](#bring-release-evidence-together) · [Compare code](#compare-the-code-before-release) · [Review findings](#review-findings-at-the-source) · [Check dependencies](#check-dependency-changes) · [Trace deployment evidence](#trace-deployment-evidence-back-to-code)
+
+## Bring release evidence together
+
+Before I ship my own code, I can open **Release overview** to see what needs a decision. It brings together local readiness checks, saved source findings and package advisories, imported SARIF analyzer results and .NET TRX test results, and website visits linked to the reviewed snapshot. The saved report groups decisions, shows gaps in the evidence, and lets me open cited source.
+
+For example, I could require a `MissingTitleUsesFallback` test in the demo project's `.release-checks.json`. After importing the candidate's TRX, I can see the reported result beside that expectation. Missing, skipped, or ambiguous results are marked unverified.
+
+**Summarize in new local chat** opens a fresh Ollama conversation with a short brief from the overview so I can ask what to look at first. The full report stays available when Ollama is offline.
 
 ## Compare the code before release
 
