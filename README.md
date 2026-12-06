@@ -52,7 +52,7 @@ The demo candidate upgrades `is-number`, adds `kleur`, and removes `once`.
 
 ## Trace deployment evidence back to code
 
-I use **Quick visit** to capture what a fresh Chromium session sees, then search **Visit evidence** for the response, header, or browser event I want to inspect. **Guided visit** is useful when I need to walk through a flow and label the steps myself. Both workflows save the evidence locally for later review.
+I use **Quick visit** to capture what a fresh Chromium session sees, then search **Visit evidence** for the response, header, or browser event I want to inspect. For a multi-step flow, I use **Guided visit**. I pick a label such as **Sign in** or **Save** and click **Mark step** just before taking that action. When I click **Finish**, the saved report groups the captured requests and browser observations by step, so I can see what happened when I clicked Save. Both workflows save the evidence locally for later review.
 
 ![Redesigned Website inspection tab filtered to a response header from the loopback demo](screenshots/website-inspection.png)
 
