@@ -14,6 +14,14 @@ For example, I could require a `MissingTitleUsesFallback` test in the demo proje
 
 **Summarize in new local chat** opens a fresh Ollama conversation with a short brief from the overview so I can ask what to look at first. The full report stays available when Ollama is offline.
 
+## Build test helpers in local chat
+
+I use **Local chat** to talk through findings and plan checks for my own deployments with an Ollama model running on my Mac. In **Chat 2**, I can choose a project folder, ask about its code, and draft small test helpers or checklists for my own site. For example, I can ask for a smoke-test helper that checks whether my release-notes page loads and displays the expected title.
+
+Chat 2 previews proposed file changes as a diff. I choose **Apply** or **Discard** and run the checks separately.
+
+![Chat 2 in a disposable demo project, showing a scripted conversation about a release-notes smoke test](screenshots/local-chat.png)
+
 ## Compare the code before release
 
 I choose the **Baseline folder** and, when I have one, a **Candidate folder**. **Compare files only** opens the changes without a model. **Review changes** compares the folders and reviews changed and related files with my selected local Ollama model. For a single folder, I can list the files and review just the ones I select.
