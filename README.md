@@ -14,6 +14,10 @@ For example, I could require a `MissingTitleUsesFallback` test in the demo proje
 
 **Summarize in new local chat** opens a fresh Ollama conversation with a short brief from the overview so I can ask what to look at first. The full report stays available when Ollama is offline.
 
+![Release overview for the demo, showing a source finding, an unverified required test, and evidence from a linked website visit](screenshots/release-overview.png)
+
+The **Guided review** tab gives me a route through source review, package checks, website inspection, and the final overview. I can open each part of the workflow directly from that tab.
+
 ## Build test helpers in local chat
 
 I use **Local chat** to review findings and plan penetration tests for my own deployments, with Ollama running on my Mac. I start from an attacker’s perspective: what can someone outside the application observe, and which assumptions about access or input are worth testing?
@@ -24,7 +28,7 @@ I review proposed changes before applying them, run the tools manually on system
 
 Chat 2 previews proposed file changes as a diff. I choose **Apply** or **Discard** and run the checks separately.
 
-![Chat 2 in a disposable demo project, showing a scripted conversation about a release-notes smoke test](screenshots/local-chat.png)
+![Chat 2 previewing a scripted example checklist in a disposable project, with Apply and Discard visible](screenshots/local-chat.png)
 
 ## Compare the code before release
 
@@ -38,7 +42,7 @@ The demo candidate changes how a release title is formatted. I can filter the fi
 
 In **Review results**, I check the cited line before deciding what to do. I can open it in the saved snapshot, run a focused local recheck, mark a false positive, or confirm a fix. **Continue review** resumes a saved review, and **Export review packet** saves the evidence and decisions as text and JSON.
 
-![Review results showing a cited candidate finding and the recommended verification in ReleaseNotes.cs](screenshots/review-results.png)
+![Review results showing a cited candidate finding and the quoted source in ReleaseNotes.cs](screenshots/review-results.png)
 
 The screenshot uses a scripted finding about the demo's missing-title fallback. The app checked the quote against the candidate snapshot. On my own releases, I can carry a finding forward and link a regression-test assertion so the next review shows whether that assertion is still present in source. Execution status comes from the test runner.
 
@@ -55,6 +59,8 @@ The demo candidate upgrades `is-number`, adds `kleur`, and removes `once`.
 I use **Quick visit** to capture what a fresh Chromium session sees, then search **Visit evidence** for the response, header, or browser event I want to inspect. For a multi-step flow, I use **Guided visit**. I pick a label such as **Sign in** or **Save** and click **Mark step** just before taking that action. When I click **Finish**, the saved report groups the captured requests and browser observations by step, so I can see what happened when I clicked Save. Both workflows save the evidence locally for later review.
 
 ![Redesigned Website inspection tab filtered to a response header from the loopback demo](screenshots/website-inspection.png)
+
+![Active guided visit with the Save step marked and the Mark step and Finish buttons visible](screenshots/guided-visit.png)
 
 With **Link source snapshot**, I can ask where a captured setting appears in my code or whether it changed between snapshots. In the demo, Chromium saw `X-Frame-Options: SAMEORIGIN` on a disposable page running on the same Mac. The answer cites that response and compares the declarations in `deploy/nginx.conf` on both sides. I can open the cited line directly from **Supporting evidence**.
 
