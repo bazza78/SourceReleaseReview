@@ -16,9 +16,11 @@ For example, I could require a `MissingTitleUsesFallback` test in the demo proje
 
 ## Build test helpers in local chat
 
-I use **Local chat** to review findings and plan penetration tests for my own deployments, with an Ollama model running on my Mac. I take an attacker’s perspective: what can an unauthenticated visitor see, where does the application rely on trust, and which assumptions about access or input should I verify? That helps me design tests for issues a routine smoke test might miss.
+I use **Local chat** to review findings and plan penetration tests for my own deployments, with Ollama running on my Mac. I start from an attacker’s perspective: what can someone outside the application observe, and which assumptions about access or input are worth testing?
 
-In Chat 2, I can open a project folder, ask questions about the code, and draft a purpose-built test helper as questions come up during a review. I inspect the proposed changes before applying them, run the checks manually on systems I own or have permission to test, and turn confirmed issues into fixes and regression tests. The goal is to catch weaknesses before someone else can exploit them.
+In **Chat 2**, I can build and adapt small local test tools as the review unfolds. If a check raises a new question, I can change the tool to capture a different response detail or compare what a signed-out visitor sees with what an authorised user sees. That helps me investigate information the interface doesn’t surface directly but an attacker could still observe.
+
+I review proposed changes before applying them, run the tools manually on systems I own or have permission to test, and turn confirmed issues into fixes and regression tests.
 
 Chat 2 previews proposed file changes as a diff. I choose **Apply** or **Discard** and run the checks separately.
 
