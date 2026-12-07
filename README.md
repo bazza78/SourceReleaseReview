@@ -24,7 +24,7 @@ After deployment, I use this view to answer a narrow question about the source: 
 
 I select a controller action to see what the baseline and candidate tests actually check. The summary shows direct action calls, assertions it can identify, and possible helper links. When both snapshots have the same matched evidence, I see it once. **Show source evidence** opens the cited lines.
 
-Direct controller tests can check returned views, redirects, or result counts. I look for HTTP-level evidence when reviewing routing or access rules. If I spot a gap, I can save a draft in my personal test library and import .NET TRX reports after running the check locally.
+I use this private tool to investigate systems I have permission to probe after deployment. If the tests leave an access rule unverified, I have a question worth investigating: could that rule fail in a way I can exploit? The coverage gap alone doesn’t answer that. I can record the question in my personal test library and attach a local .NET test report to document what I observed.
 
 ![Illustrated authorization test coverage summary for a synthetic controller action](screenshots/authorization-test-coverage.png)
 
