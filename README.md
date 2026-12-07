@@ -18,6 +18,14 @@ For example, I could require a `MissingTitleUsesFallback` test in the demo proje
 
 The **Guided review** tab gives me a route through source review, package checks, website inspection, and the final overview. I can open each part of the workflow directly from that tab.
 
+## Review authorization test coverage
+
+I select a controller action to see what the baseline and candidate tests actually check. The summary shows direct action calls, assertions it can identify, and possible helper links. When both snapshots have the same matched evidence, I see it once. **Show source evidence** opens the cited lines.
+
+Direct controller tests can check returned views, redirects, or result counts. I look for HTTP-level evidence when reviewing routing or access rules. If I spot a gap, I can save a draft in my personal test library and import .NET TRX reports after running the check locally.
+
+![Illustrated authorization test coverage summary for a synthetic controller action](screenshots/authorization-test-coverage.png)
+
 ## Build test helpers in local chat
 
 I use **Local chat** to review findings and plan penetration tests for my own deployments, with Ollama running on my Mac. I start from an attacker’s perspective: what can someone outside the application observe, and which assumptions about access or input are worth testing?
