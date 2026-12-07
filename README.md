@@ -8,7 +8,7 @@ I use it on my own deployments to capture browser evidence, investigate the code
 
 ## Inspect a deployment
 
-**Quick visit** captures what a fresh Chromium session sees. I can search **Visit evidence** for a response, header, or browser event. For a longer flow, I use **Guided visit** and click **Mark step** just before an action such as **Save**, so I can review the observations for that step later.
+**Quick visit** captures what a fresh Chromium session sees. I use it to review browser-facing security controls, such as framing restrictions, using the headers Chromium actually received. I can search **Visit evidence** for a response, header, or browser event. For a longer flow, I use **Guided visit** and click **Mark step** just before an action such as **Save**, so I can review the observations for that step later.
 
 ![An active guided visit in the app with Save marked as step 2 and Mark step and Finish visible](screenshots/guided-visit.png)
 
@@ -29,7 +29,7 @@ I can save a completed visit as a workflow and repeat its steps manually on the 
 
 ## Review authorization test coverage
 
-I select an ASP.NET Core controller action to see which tests the app can link to it and which assertions it recognises. In this synthetic example, a test calls the action directly and checks the view name. To verify the access rule end to end, I would need evidence from a test that goes through the application’s HTTP authorization pipeline.
+I compare authorization declarations across releases to spot access rules that changed or were removed. In **Authorization test coverage**, I select an ASP.NET Core controller action to see which tests the app can link to it and which assertions it recognises. In this synthetic example, a test calls the action directly and checks the view name. To verify the access rule end to end, I would need evidence from a test that goes through the application’s HTTP authorization pipeline.
 
 ![The app's Authorization test coverage view for a synthetic controller action and its matching test](screenshots/authorization-coverage-demo.png)
 
@@ -39,7 +39,7 @@ I can open the cited source or turn the evidence into a check in my **Personal t
 
 I can compare two local folders or import two pinned revisions of a public GitHub repository. The file view shows diffs and groups uniquely matched, byte-identical moves. **Review changes** uses local Ollama to review changed and related files, and I can open a finding at its cited line, recheck it, or carry it into the next release.
 
-**Packages → Changes since A** compares npm and NuGet dependency versions offline. I can also check eligible public versions for advisories on both sides and see where the evidence is incomplete.
+**Packages → Changes since A** compares npm and NuGet dependency versions offline. I can check eligible public versions for known vulnerabilities, see which advisories apply to the candidate, and review gaps in the baseline evidence. For JavaScript deployments, I can match a captured asset’s SHA-256 digest to my build inventory and cross-check the exact package version against saved advisories.
 
 <details>
 <summary>See the source diff, review findings, and dependency comparison</summary>
@@ -60,6 +60,6 @@ I use **Local chat** to work through findings and plan authorised penetration te
 
 ## Review the evidence together
 
-**Release overview** brings the source findings, package checks, imported SARIF and .NET TRX results, and linked website visits together. It shows which findings need a decision and which checks still need evidence. I can export the report or open a fresh local Ollama chat with a short brief to help prioritise the follow-up.
+**Release overview** brings the source findings, package checks, imported SARIF and .NET TRX results, and linked website visits together. It helps me prioritise weaknesses that could be exploitable, check what the evidence supports, and track fixes and regression tests. I can export the report or open a fresh local Ollama chat with a short brief to help prioritise the follow-up.
 
 ![Release overview showing a demo source finding, an unverified required test, and a linked visit](screenshots/release-overview.png)
