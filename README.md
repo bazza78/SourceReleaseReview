@@ -20,6 +20,8 @@ The **Guided review** tab gives me a route through source review, package checks
 
 ## Review authorization test coverage
 
+When a release changes who can reach an action or what they can see, I want to know whether the existing tests would catch a regression. A passing controller test might check which view comes back. The release question could be whether the application denies the request to someone without the required role. Comparing the baseline and candidate gives me a starting point for finding that gap and deciding which check to add before release.
+
 I select a controller action to see what the baseline and candidate tests actually check. The summary shows direct action calls, assertions it can identify, and possible helper links. When both snapshots have the same matched evidence, I see it once. **Show source evidence** opens the cited lines.
 
 Direct controller tests can check returned views, redirects, or result counts. I look for HTTP-level evidence when reviewing routing or access rules. If I spot a gap, I can save a draft in my personal test library and import .NET TRX reports after running the check locally.
