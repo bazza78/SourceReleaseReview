@@ -1,14 +1,14 @@
 # Source Release Review
 
-**A macOS desktop app I use to check my own code before a release and verify what I see after deployment.**
+**A macOS desktop app I use to investigate security questions after deployment and relate what I observe to the source.**
 
-I can start with one source folder or compare a release candidate against a baseline. A review keeps archived source, findings, and follow-up work together. When a browser visit raises a question, I can link it to the source snapshot I reviewed and go back to the relevant lines. The screenshots use synthetic release files and a disposable local website.
+I can start with one source folder or compare the source for a deployed version with an earlier snapshot. A review keeps archived source, findings, and follow-up work together. When a browser visit raises a question, I can link it to the source snapshot I reviewed and go back to the relevant lines. The screenshots use synthetic release files and a disposable local website.
 
-[Release overview](#bring-release-evidence-together) · [Compare code](#compare-the-code-before-release) · [Review findings](#review-findings-at-the-source) · [Check dependencies](#check-dependency-changes) · [Trace deployment evidence](#trace-deployment-evidence-back-to-code)
+[Release overview](#bring-release-evidence-together) · [Compare code](#compare-source-snapshots) · [Review findings](#review-findings-at-the-source) · [Check dependencies](#check-dependency-changes) · [Trace deployment evidence](#trace-deployment-evidence-back-to-code)
 
 ## Bring release evidence together
 
-Before I ship my own code, I can open **Release overview** to see what needs a decision. It brings together local readiness checks, saved source findings and package advisories, imported SARIF analyzer results and .NET TRX test results, and website visits linked to the reviewed snapshot. The saved report groups decisions, shows gaps in the evidence, and lets me open cited source.
+During an investigation, I can open **Release overview** to see what evidence I already have. It brings together local readiness checks, saved source findings and package advisories, imported SARIF analyzer results and .NET TRX test results, and website visits linked to the reviewed snapshot. The saved report groups decisions, shows gaps in the evidence, and lets me open cited source.
 
 For example, I could require a `MissingTitleUsesFallback` test in the demo project's `.release-checks.json`. After importing the candidate's TRX, I can see the reported result beside that expectation. Missing, skipped, or ambiguous results are marked unverified.
 
@@ -20,7 +20,7 @@ The **Guided review** tab gives me a route through source review, package checks
 
 ## Review authorization test coverage
 
-When a release changes who can reach an action or what they can see, I want to know whether the existing tests would catch a regression. A passing controller test might check which view comes back. The release question could be whether the application denies the request to someone without the required role. Comparing the baseline and candidate gives me a starting point for finding that gap and deciding which check to add before release.
+After deployment, I use this view to answer a narrow question about the source: what did the tests actually check? A test can call a controller directly and verify the redirect it returns. That leaves open who can reach the action through the deployed application. A missing test match is a limit of the available evidence. Establishing an access-control flaw requires independent evidence of behaviour that violates the intended permission rule.
 
 I select a controller action to see what the baseline and candidate tests actually check. The summary shows direct action calls, assertions it can identify, and possible helper links. When both snapshots have the same matched evidence, I see it once. **Show source evidence** opens the cited lines.
 
@@ -40,7 +40,7 @@ Chat 2 previews proposed file changes as a diff. I choose **Apply** or **Discard
 
 ![Chat 2 previewing a scripted example checklist in a disposable project, with Apply and Discard visible](screenshots/local-chat.png)
 
-## Compare the code before release
+## Compare source snapshots
 
 I choose the **Baseline folder** and, when I have one, a **Candidate folder**. **Compare files only** opens the changes without a model. **Review changes** compares the folders and reviews changed and related files with my selected local Ollama model. For a single folder, I can list the files and review just the ones I select.
 
