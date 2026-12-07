@@ -2,6 +2,7 @@
 
 **A macOS desktop app I use to investigate security questions after deployment and relate what I observe to the source.**
 
+This is a private application which allows me to look for issues on anything I have deployed.
 I can start with one source folder or compare the source for a deployed version with an earlier snapshot. A review keeps archived source, findings, and follow-up work together. When a browser visit raises a question, I can link it to the source snapshot I reviewed and go back to the relevant lines. The screenshots use synthetic release files and a disposable local website.
 
 [Release overview](#bring-release-evidence-together) · [Compare code](#compare-source-snapshots) · [Review findings](#review-findings-at-the-source) · [Check dependencies](#check-dependency-changes) · [Trace deployment evidence](#trace-deployment-evidence-back-to-code)
@@ -20,11 +21,11 @@ The **Guided review** tab gives me a route through source review, package checks
 
 ## Review authorization test coverage
 
-After deployment, I use this view to answer a narrow question about the source: what did the tests actually check? A test can call a controller directly and verify the redirect it returns. That leaves open who can reach the action through the deployed application. A missing test match is a limit of the available evidence. Establishing an access-control flaw requires independent evidence of behaviour that violates the intended permission rule.
+I use this view to answer a narrow question about the source: what did the tests actually check? A test can call a controller directly and verify the redirect it returns. That leaves open who can reach the action through the deployed application. A missing test match is a limit of the available evidence. Establishing an access-control flaw requires independent evidence of behaviour that violates the intended permission rule.
 
 I select a controller action to see what the baseline and candidate tests actually check. The summary shows direct action calls, assertions it can identify, and possible helper links. When both snapshots have the same matched evidence, I see it once. **Show source evidence** opens the cited lines.
 
-I use this private tool to investigate systems I have permission to probe after deployment. If the tests leave an access rule unverified, I have a question worth investigating: could that rule fail in a way I can exploit? The coverage gap alone doesn’t answer that. I can record the question in my personal test library and attach a local .NET test report to document what I observed.
+If the tests leave an access rule unverified, I have a question worth investigating: could that rule fail in a way I can exploit? The coverage gap alone doesn’t answer that. I can record the question in my personal test library and attach a local .NET test report to document what I observed.
 
 ![Illustrated authorization test coverage summary for a synthetic controller action](screenshots/authorization-test-coverage.png)
 
@@ -34,7 +35,7 @@ I use **Local chat** to review findings and plan penetration tests for my own de
 
 In **Chat 2**, I can build and adapt small local test tools as the review unfolds. If a check raises a new question, I can change the tool to capture a different response detail or compare what a signed-out visitor sees with what an authorised user sees. That helps me investigate information the interface doesn’t surface directly but an attacker could still observe.
 
-I review proposed changes before applying them, run the tools manually on systems I own or have permission to test, and turn confirmed issues into fixes and regression tests.
+I review proposed changes before applying them, run the tools manually on systems, and turn confirmed issues into fixes and regression tests.
 
 Chat 2 previews proposed file changes as a diff. I choose **Apply** or **Discard** and run the checks separately.
 
@@ -77,20 +78,3 @@ With **Link source snapshot**, I can ask where a captured setting appears in my 
 ![Website evidence answer comparing the observed header with baseline and candidate source citations](screenshots/linked-website-evidence.png)
 
 The source link records the snapshot I selected. The captured response shows what the browser received. Supported rechecks can compare the deployed result with a saved visit.
-
-<details>
-<summary>Running the app from an existing checkout</summary>
-
-On macOS, open **Launch Source Release Review.command** or run `python3 app.py`. The app requires Python 3.9 or later with Tkinter and SQLite JSON support. For model-assisted source review, choose an installed Ollama model in **Review settings**.
-
-Website inspection uses an optional Playwright environment alongside `app.py`.
-
-```sh
-python3 -m venv .website-inspection
-.website-inspection/bin/python -m pip install playwright==1.60.0 tldextract==5.3.0
-.website-inspection/bin/python -m playwright install --only-shell chromium
-```
-
-For **Guided visit**, also run `.website-inspection/bin/python -m playwright install chromium`.
-
-</details>
