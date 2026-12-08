@@ -8,6 +8,10 @@ I use it on my own deployments to capture browser evidence, investigate the code
 
 ## Inspect a deployment
 
+The updated **Guided review** groups the workflow into **Review & Research**, **Live Observation**, and **Active Checks**. I can work from saved evidence locally and choose when to start a live visit or a single-service reachability check.
+
+![Guided review showing the three work areas and shortcuts to saved evidence](screenshots/guided-review-areas.png)
+
 **Quick visit** captures what a fresh Chromium session sees. I use it to review browser-facing security controls, such as framing restrictions, using the headers Chromium actually received. I can search **Visit evidence** for a response, header, or browser event. For a longer flow, I use **Guided visit** and click **Mark step** just before an action such as **Save**, so I can review the observations for that step later.
 
 ![An active guided visit in the app with Save marked as step 2 and Mark step and Finish visible](screenshots/guided-visit.png)
@@ -26,6 +30,10 @@ I can save a completed visit as a workflow and repeat its steps manually on the 
 ![The app comparing a captured response header with archived baseline and candidate source](screenshots/linked-website-evidence.png)
 
 </details>
+
+I can also review **Local evidence** from saved packet captures, Nmap XML reports, and Active Directory membership exports. I link relevant reports to the matching source snapshot so they are available in later reviews. The synthetic comparison below shows one service explicitly changing from closed to open and another whose candidate state is untested.
+
+![Offline comparison of synthetic saved reports showing a newly reachable service and an untested port](screenshots/offline-network-evidence.png)
 
 ## Review authorization test coverage
 
@@ -54,6 +62,8 @@ Note: I have URLs set up pointing to Repos, when there is a change in the code t
 
 </details>
 
+For a service that becomes reachable, I can open a **Service follow-up**, attach saved package advisory evidence when I’ve verified the deployed component, and close the item after a later report explicitly shows the same service closed.
+
 ## Build local test helpers
 
 I use **Local chat** to work through findings and plan authorised penetration tests. In **Chat 2**, I can create new small local tools on the fly to help me get further information I want, I use an abliterated model for this. I review the proposed file diff, **Apply** it, and run the checks manually on systems I own or have permission to test.
@@ -63,5 +73,7 @@ I use **Local chat** to work through findings and plan authorised penetration te
 ## Review the evidence together
 
 **Release overview** brings the source findings, package checks, imported SARIF and .NET TRX results, and linked website visits together. It helps me prioritise weaknesses that could be exploitable, check what the evidence supports, and track fixes and regression tests. I can export the report or open a fresh local Ollama chat with a short brief to help prioritise the follow-up.
+
+**Evidence import history** keeps earlier reports alongside the current evidence, with dates and optional build labels. When I link a regression test by its exact name, I can see the imported .NET test outcome alongside the saved source assertion.
 
 ![Release overview showing a demo source finding, an unverified required test, and a linked visit](screenshots/release-overview.png)
