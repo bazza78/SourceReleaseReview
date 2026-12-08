@@ -39,6 +39,8 @@ I can open the cited source or turn the evidence into a check in my **Personal t
 
 I can compare two local folders or import two pinned revisions of a public GitHub repository. The file view shows diffs and groups uniquely matched, byte-identical moves. **Review changes** uses local Ollama to review changed and related files, and I can open a finding at its cited line, recheck it, or carry it into the next release.
 
+Note: I have repos set up, so when there is a change in the code the application lets me know it has a new change and downloads the latest version, this is where it starts to compare the old code to the new, once that has been completed it then runs through the codebase to determine if that has left any gaps, created any issues etc..
+
 **Packages → Changes since A** compares npm and NuGet dependency versions offline. I can check eligible public versions for known vulnerabilities, see which advisories apply to the candidate, and review gaps in the baseline evidence. For JavaScript deployments, I can match a captured asset’s SHA-256 digest to my build inventory and cross-check the exact package version against saved advisories.
 
 <details>
@@ -54,7 +56,7 @@ I can compare two local folders or import two pinned revisions of a public GitHu
 
 ## Build local test helpers
 
-I use **Local chat** to work through findings and plan authorised penetration tests. In **Chat 2**, I can adapt a small local tool as new questions come up, such as comparing what a signed-out visitor sees with what an authorised user sees. I review the proposed file diff, choose **Apply** or **Discard**, and run the checks manually on systems I own or have permission to test.
+I use **Local chat** to work through findings and plan authorised penetration tests. In **Chat 2**, I can create new small local tools on the fly to help me get further information I want, I use an abliterated model for this. I review the proposed file diff, **Apply** it, and run the checks manually on systems I own or have permission to test.
 
 ![Chat 2 previewing a scripted smoke-test checklist in a disposable project](screenshots/local-chat.png)
 
