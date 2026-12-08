@@ -2,7 +2,7 @@
 
 **My private macOS app for reviewing code before release and tracing what I see after deployment back to the source.**
 
-I use it on my own deployments to capture browser evidence, investigate the code behind it, and keep track of what still needs testing. The screenshots use synthetic projects and disposable local websites.
+I use it on my own deployments to capture browser evidence, investigate the code behind it, and keep track of what has been tested but what I may have missed. The screenshots use synthetic projects and disposable local websites.
 
 [Inspect a deployment](#inspect-a-deployment) · [Review authorization coverage](#review-authorization-test-coverage) · [Compare releases](#compare-releases) · [Build local test helpers](#build-local-test-helpers) · [Review the evidence](#review-the-evidence-together)
 
@@ -39,9 +39,9 @@ I can open the cited source or turn the evidence into a check in my **Personal t
 
 I can compare two local folders or import two pinned revisions of a public GitHub repository. The file view shows diffs and groups uniquely matched, byte-identical moves. **Review changes** uses local Ollama to review changed and related files, and I can open a finding at its cited line, recheck it, or carry it into the next release.
 
-Note: I have repos set up, so when there is a change in the code the application lets me know it has a new change and downloads the latest version, this is where it starts to compare the old code to the new, once that has been completed it then runs through the codebase to determine if that has left any gaps, created any issues etc..
+Note: I have URLs set up pointing to Repos, when there is a change in the code the application lets me know it has a new change and downloads the latest version, this is where it starts to compare the old code to the new, once that has been completed it then runs through the codebase to determine if that has left any gaps, created any issues etc..
 
-**Packages → Changes since A** compares npm and NuGet dependency versions offline. I can check eligible public versions for known vulnerabilities, see which advisories apply to the candidate, and review gaps in the baseline evidence. For JavaScript deployments, I can match a captured asset’s SHA-256 digest to my build inventory and cross-check the exact package version against saved advisories.
+**Packages → Changes since A** compares npm and NuGet dependency versions offline. I can check eligible public versions for known vulnerabilities, see which advisories apply to the candidate, and review gaps in the baseline evidence. For JavaScript deployments, I can match a captured asset’s SHA-256 digest to my build inventory and cross-check the exact package version against saved advisories. - Basically the code checks what vulnerabilities have not been covered and then marks this as an unknown, this is during my discovery phase, then during a research target phase it will check if any of the vulnerabilities apply to the code by checking how the code is written in the codebase - if there is a hit it records this for me to manually explore in Chat 2
 
 <details>
 <summary>See the source diff, review findings, and dependency comparison</summary>
